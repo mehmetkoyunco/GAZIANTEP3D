@@ -1,0 +1,52 @@
+// Butun sehirde her sokaga bisikletle ulasilabiliyor mu? Oyunun okudugu parcalardaki duvar, araba, agac ve direkleri 25 cm karelere yazar,
+// birbirine bagli bos alanlari bulur, parcalari kenarlarindan birlestirir ve baslangic yerinden varilamayan sokaklari listeler.
+//   node araclar/10_gecit.mjs <veri> <oyun/veri> <ayar.json> [is sayisi]
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib';
+import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
+const [V, O, AY, IS = '3'] = isMainThread ? process.argv.slice(2) : workerData.arg, A = JSON.parse(fs.readFileSync(AY)), UX = A.UZAK_X, UZ = A.UZAK_Z, PB = A.PARCA, PN = A.UZAK_BOY / PB, M = 4, N = PB * M, EN = N + 1, R = .33;
+const tipli = (T, b, o, n) => new T(b.buffer.slice(b.byteOffset + o, b.byteOffset + o + n * 4));
+
+function parca(k, D, yol) { // -> her tur (duvar / duvar+esya) icin kenar kosulari ve yol orneklerinin alan numaralari
+  const i = k % PN, j = Math.floor(k / PN), dosya = fs.readFileSync(path.join(O, 'p', `${i}_${j}.bin`)), h = tipli(Int32Array, dosya, 0, 16), g = zlib.zstdDecompressSync(dosya.subarray(64, 64 + h[1])), z = zlib.inflateSync(dosya.subarray(64 + h[1], 64 + h[1] + h[3])), gb = tipli(Int32Array, g, 0, 32), nc = gb[29], C = tipli(Float32Array, g, g.length - gb[30] * 4 - 3601 * 4 - nc * 16, nc * 4), S = tipli(Float32Array, z, 99 * 99 * 4 + h[7] * 24 + h[8] * 64, h[9] * 7);
+  const px = (v) => (v + PB / 2) * M - .5, r = R * M; D.fill(0); for (let y = 0; y < N; y++) D[y * EN + N] = 1; const son = [];
+  const kapsul = (ax, az, bx, bz) => { const vx = bx - ax, vz = bz - az, L = vx * vx + vz * vz; for (let y = Math.max(0, Math.ceil(Math.min(az, bz) - r)); y <= Math.min(N - 1, Math.floor(Math.max(az, bz) + r)); y++) { // satirda yalniz yakin kisim taranir
+    let a = Math.min(ax, bx) - r, b = Math.max(ax, bx) + r; if (Math.abs(vz) > 1e-6) { const t0 = kls((y - r - az) / vz), t1 = kls((y + r - az) / vz), u = ax + vx * t0, v = ax + vx * t1; a = Math.min(u, v) - r; b = Math.max(u, v) + r; }
+    for (let x = Math.max(0, Math.ceil(a)); x <= Math.min(N - 1, Math.floor(b)); x++) { let t = L ? ((x - ax) * vx + (y - az) * vz) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const p = x - ax - vx * t, q = y - az - vz * t; if (p * p + q * q < r * r) D[y * EN + x] = 1; } } };
+  for (let q = 0; q < nc; q++) kapsul(px(C[q * 4]), px(C[q * 4 + 1]), px(C[q * 4 + 2]), px(C[q * 4 + 3])); son.push(bagla(D, yol));
+  for (let q = 0; q < h[9]; q++) { const [x, z0, ux, uz, hu, hv, rr] = S.subarray(q * 7, q * 7 + 7), e = (Math.hypot(hu, hv) + rr + R) * M, X = px(x), Z = px(z0), s = (rr + R) * M; for (let y = Math.max(0, Math.ceil(Z - e)); y <= Math.min(N - 1, Math.floor(Z + e)); y++) for (let a = Math.max(0, Math.ceil(X - e)); a <= Math.min(N - 1, Math.floor(X + e)); a++) { const dx = a - X, dz = y - Z, p = Math.max(0, Math.abs(dx * ux + dz * uz) - hu * M), w = Math.max(0, Math.abs(-dx * uz + dz * ux) - hv * M); if (p * p + w * w < s * s) D[y * EN + a] = 1; } }
+  son.push(bagla(D, yol)); return son;
+}
+const kls = (t) => t < 0 ? 0 : t > 1 ? 1 : t;
+let ka = new Int32Array(1 << 18), kb = new Int32Array(1 << 18), ata = new Int32Array(1 << 18); const sat = new Int32Array(N + 1);
+const kok = (i) => { while (ata[i] !== i) i = ata[i] = ata[ata[i]]; return i; };
+function bagla(D, yol) { // satir satir bos kosular, ust satirla cakisanlar birlesir
+  let n = 0; for (let y = 0; y < N; y++) { sat[y] = n; const o = y * EN; let x = 0, q = y ? sat[y - 1] : 0; const qs = y ? sat[y] : 0; while (x < N) { while (x < N && D[o + x]) x++; if (x >= N) break; const a = x; x = D.indexOf(1, o + x) - o; if (n === ka.length) { [ka, kb, ata] = [ka, kb, ata].map((v) => { const w = new Int32Array(v.length * 2); w.set(v); return w; }); } ka[n] = a; kb[n] = x; ata[n] = n; while (q < qs && kb[q] <= a) q++; for (let w = q; w < qs && ka[w] < x; w++) { const u = kok(w), v = kok(n); if (u !== v) ata[v] = u; } n++; } } sat[N] = n;
+  const no = (x, y) => { let a = sat[y], b = sat[y + 1] - 1; while (a <= b) { const m = (a + b) >> 1; if (x < ka[m]) b = m - 1; else if (x >= kb[m]) a = m + 1; else return kok(m); } return -1; };
+  const kenar = [0, 1, 2, 3].map((e) => { const o = []; let s = -2; for (let t = 0; t < N; t++) { const v = e === 0 ? no(t, 0) : e === 1 ? no(t, N - 1) : e === 2 ? no(0, t) : no(N - 1, t); if (v !== s) { o.push(t, v); s = v; } } return Int32Array.from(o); });
+  // yol ornekleri: genislik boyunca 17 yerden ilk bos olan(lar); hepsi doluysa -1
+  const ys = new Int32Array(yol.length / 5 * 3).fill(-1), dolu = new Uint8Array(yol.length / 5); for (let q = 0; q < yol.length; q += 5) { let m = 0; dolu[q / 5] = D[Math.floor(yol[q + 1] * M) * EN + Math.floor(yol[q] * M)]; for (let e = 0; e < 17 && m < 3; e++) { const f = (e & 1 ? 1 : -1) * Math.ceil(e / 2) / 8 * yol[q + 4], x = Math.floor((yol[q] + yol[q + 2] * f) * M), y = Math.floor((yol[q + 1] + yol[q + 3] * f) * M); if (x < 0 || y < 0 || x >= N || y >= N) continue; const v = no(x, y); if (v < 0) continue; let var_ = false; for (let c = 0; c < m; c++) if (ys[q / 5 * 3 + c] === v) var_ = true; if (!var_) ys[q / 5 * 3 + m++] = v; } }
+  return { kenar, ys, dolu };
+}
+
+if (!isMainThread) {
+  const D = new Uint8Array(N * EN); parentPort.on('message', ({ k, yol }) => { const s = parca(k, D, yol); parentPort.postMessage({ k, s }); });
+} else {
+  os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); const t0 = Date.now(), Yb = fs.readFileSync(path.join(V, 'c_yol.f32')), Y = tipli(Float32Array, Yb, 0, Yb.length / 4);
+  // yol ornekleri (1 m'de bir) parcalara dagitilir; art arda gelen parcalar ayni yol
+  const pr = Array.from({ length: PN * PN }, () => []), prN = Array.from({ length: PN * PN }, () => []), ark = []; let yn = -1, ex = NaN, ez = NaN, eh = 0, art = 0, top = 0;
+  for (let q = 0; q < Y.length; q += 7) { const [ax, az, bx, bz, h, , ar] = Y.subarray(q, q + 7), L = Math.hypot(bx - ax, bz - az); if (ax !== ex || az !== ez || h !== eh) { yn++; art = 0; ark.push(ar); } ex = bx; ez = bz; eh = h; if (L < .01) continue; for (; art < L; art += 1) { const x = ax + (bx - ax) * art / L, z = az + (bz - az) * art / L; if (Math.min(x - UX, z - UZ, UX + A.UZAK_BOY - x, UZ + A.UZAK_BOY - z) < 40) continue; const i = Math.floor((x - UX) / PB), j = Math.floor((z - UZ) / PB), k = j * PN + i; pr[k].push(x - UX - i * PB, z - UZ - j * PB, -(bz - az) / L, (bx - ax) / L, h); prN[k].push(yn); top++; } art -= L; }
+  const son = new Array(PN * PN), n = +IS; let sira = 0, biten = 0; const L = Array.from({ length: PN * PN }, (_, k) => k), liste = process.env.PARCA ? process.env.PARCA.split(',').map((s) => { const [i, j] = s.split('_').map(Number); return j * PN + i; }) : L;
+  await new Promise((tamam, hata) => { for (let w = 0; w < n; w++) { const W = new Worker(new URL(import.meta.url), { workerData: { arg: process.argv.slice(2) } }), ver = () => { if (sira < liste.length) { const k = liste[sira++]; W.postMessage({ k, yol: Float32Array.from(pr[k]) }); } else W.terminate(); }; W.on('error', hata); W.on('message', ({ k, s }) => { son[k] = s; if (++biten === liste.length) tamam(); ver(); }); ver(); } });
+  const b = JSON.parse(fs.readFileSync(path.join(O, 'basla.json'))), at = [];
+  ['yalniz binalar', '+ arabalar, agaclar, direkler'].forEach((ad, t) => {
+    const no = new Map(), ust = [], N2 = (k, v) => { const a = k * 4194304 + v; let i = no.get(a); if (i === undefined) { i = ust.length; ust.push(i); no.set(a, i); } return i; }, kk = (i) => { while (ust[i] !== i) i = ust[i] = ust[ust[i]]; return i; };
+    const dik = (k1, a, k2, c) => { let i = 0, j = 0; while (i < a.length && j < c.length) { const s1 = i + 2 < a.length ? a[i + 2] : N, s2 = j + 2 < c.length ? c[j + 2] : N; if (a[i + 1] >= 0 && c[j + 1] >= 0) { const u = kk(N2(k1, a[i + 1])), v = kk(N2(k2, c[j + 1])); if (u !== v) ust[v] = u; } if (s1 <= s2) i += 2; if (s2 <= s1) j += 2; } };
+    for (let k = 0; k < PN * PN; k++) { if (!son[k]) continue; if (k % PN < PN - 1 && son[k + 1]) dik(k, son[k][t].kenar[3], k + 1, son[k + 1][t].kenar[2]); if (k + PN < PN * PN && son[k + PN]) dik(k, son[k][t].kenar[1], k + PN, son[k + PN][t].kenar[0]); }
+    // ana alan: en cok yol ornegini tutan
+    const say = new Map(); for (let k = 0; k < PN * PN; k++) if (son[k]) for (const v of son[k][t].ys) if (v >= 0) { const r = kk(N2(k, v)); say.set(r, (say.get(r) || 0) + 1); } let ana = -1, m = 0; for (const [r, c] of say) if (c > m) { m = c; ana = r; }
+    let var_ = [0, 0], tum = [0, 0], dl = [0, 0]; const dy = new Map(); const tik = new Map(), yolS = new Map(); for (let k = 0; k < PN * PN; k++) if (son[k]) prN[k].forEach((y, q) => { const a = ark[y] ? 0 : 1; tum[a]++; if (son[k][t].dolu[q]) { dl[a]++; dy.set(y, [(dy.get(y) || [0])[0] + 1, UX + (k % PN) * PB + pr[k][q * 5], UZ + Math.floor(k / PN) * PB + pr[k][q * 5 + 1]]); } yolS.set(y, (yolS.get(y) || 0) + 1); let v = false; for (let c = 0; c < 3; c++) { const s = son[k][t].ys[q * 3 + c]; if (s >= 0 && kk(N2(k, s)) === ana) v = true; } if (v) var_[a]++; else { const o = pr[k]; if (!tik.has(y)) tik.set(y, []); tik.get(y).push([UX + (k % PN) * PB + o[q * 5], UZ + Math.floor(k / PN) * PB + o[q * 5 + 1]]); } });
+    const tam = [...tik].filter(([y, l]) => l.length === yolS.get(y)), km = (n) => (n / 1000).toFixed(2); console.log(`${ad}: arac yolu ${km(tum[0])} km, ulasilan %${(100 * var_[0] / tum[0]).toFixed(3)}, varilamayan ${km(tum[0] - var_[0])} km | yaya yolu ${km(tum[1])} km, ulasilan %${(100 * var_[1] / tum[1]).toFixed(3)} | hic varilamayan yol ${tam.filter(([y]) => ark[y]).length} arac + ${tam.filter(([y]) => !ark[y]).length} yaya | tam ortasi engelli: ${dl[0]} m arac yolu (${[...dy].filter(([y]) => ark[y]).length} sokakta), ${dl[1]} m yaya yolu`); if (dy.size) console.log('   ortasi engelli ornekler [m, x, z]:', JSON.stringify([...dy].filter(([y]) => ark[y]).map((e) => e[1].map((v) => +v.toFixed(1))).sort((a, c) => c[0] - a[0]).slice(0, 10)));
+    at.push([...tik].sort((a, c) => c[1].length - a[1].length).slice(0, 400).map(([y, l]) => [ark[y], l.length, ...l[l.length >> 1].map((v) => +v.toFixed(1)), l.length === yolS.get(y) ? 1 : 0]));
+  });
+  fs.writeFileSync(path.join(V, 'gecit.json'), JSON.stringify(at)); console.log('en uzun varilamayanlar [arac, m, x, z, tamami]:', JSON.stringify(at[1].slice(0, 14))); console.log(`${((Date.now() - t0) / 1000).toFixed(0)} sn, bellek ${(process.resourceUsage().maxRSS / 1024).toFixed(0)} MB`);
+}

@@ -1,0 +1,27 @@
+// Tramvayin yolla kesistigi yerler: trafik agindan (trafik.bin) her hemzemin gecit icin tramvayin gecebilecegi zaman araliklari.
+// Isikli kavsakta raylari dik kesen yonlerin yesili disinda kalan sure tramvayindir; paralel yolda sola donenler tramvaya yol verir.
+import fs from 'node:fs'; import zlib from 'node:zlib';
+export function gecitler(ana, dosya, kot) { // kot(parca, t): ray ustunun yuksekligi; ustunden ya da altindan gecen yol sayilmaz
+  const b = fs.readFileSync(dosya), n = b.readInt32LE(0), J = JSON.parse(b.subarray(4, 4 + n)), al = (ad) => { const q = J.par[ad], z = zlib.zstdDecompressSync(b.subarray(4 + n + q[0], 4 + n + q[0] + q[1])); return z.buffer.slice(z.byteOffset, z.byteOffset + z.length); };
+  const F = new Float32Array(al('bag_f')), I = new Int32Array(al('bag_i')), N = new Float32Array(al('nok')), E = new Float32Array(al('evre')), HB = new Int32Array(al('ham_b')), HL = new Int32Array(al('ham_l')), NB = J.bag, BF = F.length / NB, BI = I.length / NB;
+  const H = new Map(), key = (x, z) => Math.floor((x + 13200) / 16) * 4096 + Math.floor((z + 12300) / 16), kes = [], bagda = new Map();
+  ana.forEach((r, k) => { for (let i = 0; i < r.p.length / 2 - 1; i++) { const [x0, z0, x1, z1] = r.p.slice(i * 2, i * 2 + 4); for (const q of new Set([key(x0, z0), key(x1, z1), key(x0, z1), key(x1, z0)])) (H.get(q) || H.set(q, []).get(q)).push(k, i); } });
+  const son = (e) => e + 1 < NB ? I[e * BI + BI + 2] : J.nokta;
+  for (let e = 0; e < NB; e++) for (let i = I[e * BI + 2]; i < son(e) - 1; i++) { const [x0, z0] = [N[i * 5], N[i * 5 + 1]], [x1, z1] = [N[i * 5 + 5], N[i * 5 + 6]], G = new Set(), gor = new Set(), X = Math.max(x0, x1), Z = Math.max(z0, z1);
+    for (let x = Math.min(x0, x1); x < X + 16; x += 16) for (let z = Math.min(z0, z1); z < Z + 16; z += 16) G.add(key(Math.min(x, X), Math.min(z, Z)));
+    for (const g of G) { const L = H.get(g); if (L) for (let q = 0; q < L.length; q += 2) { const id = L[q] * 1e5 + L[q + 1]; if (gor.has(id)) continue; gor.add(id); const p = ana[L[q]].p, j = L[q + 1], a0 = p[j * 2], b0 = p[j * 2 + 1], dx = p[j * 2 + 2] - a0, dz = p[j * 2 + 3] - b0, ex = x1 - x0, ez = z1 - z0, D = ex * dz - ez * dx; if (Math.abs(D) < 1e-6) continue; const u = ((a0 - x0) * dz - (b0 - z0) * dx) / D, w = ((a0 - x0) * ez - (b0 - z0) * ex) / D; if (u < 0 || u >= 1 || w < 0 || w >= 1 || Math.abs((N[i * 5 + 2] + N[i * 5 + 3]) / 2 - kot(L[q], j + w)) > 2) continue;
+      const c = { e, s: N[i * 5 + 4] + (N[i * 5 + 9] - N[i * 5 + 4]) * u, k: L[q], t: j + w, tx: dx / Math.hypot(dx, dz), tz: dz / Math.hypot(dx, dz), x: x0 + ex * u, z: z0 + ez * u, ev: new Map() }; kes.push(c); (bagda.get(e) || bagda.set(e, []).get(e)).push(c); } } }
+  // her isikli yaklasimdan sonra raylara varan arac: hangi evrede, hangi yonden
+  const yon = (d) => { const e = d >> 1, a = I[e * BI + 2], c = son(e) - 1, i = d & 1 ? a : c - 1, s = d & 1 ? -1 : 1, x = (N[i * 5 + 5] - N[i * 5]) * s, z = (N[i * 5 + 6] - N[i * 5 + 1]) * s, l = Math.hypot(x, z) || 1; return [x / l, z / l]; }, evre = (d) => I[(d >> 1) * BI + (d & 1 ? 6 : 7)], dur = (d) => F[(d >> 1) * BF + (d & 1 ? 10 : 11)], boy = (d) => F[(d >> 1) * BF];
+  const yaz = (c, ev, v, don) => { const dik = Math.abs(v[0] * c.tx + v[1] * c.tz) < .75; c.ev.set(ev, (c.ev.get(ev) || 0) | (dik || don === 1 ? 1 : 2)); };
+  for (let d = 0; d < NB * 2; d++) { const ev = evre(d); if (ev < 0 || HB[d] === HB[d + 1]) continue; const v = yon(d); for (const c of bagda.get(d >> 1) || []) if (boy(d) - (d & 1 ? boy(d) - c.s : c.s) < dur(d)) yaz(c, ev, v, 1);
+    for (let h = HB[d]; h < HB[d + 1]; h++) { let yol = 0; for (let q = 0; q < 5; q++) { const e = HL[h * 10 + q]; if (e < 0) break; for (const c of bagda.get(e >> 1) || []) if (yol + (e & 1 ? boy(e) - c.s : c.s) < 48) yaz(c, ev, v, HL[h * 10 + 5]); yol += boy(e); } } }
+  const out = [];
+  for (let k = 0; k < ana.length; k++) { const L = kes.filter((c) => c.k === k).sort((a, b) => a.t - b.t), A = []; for (const c of L) { const u = A[A.length - 1]; if (u && c.t - u.t1 < 21) { u.L.push(c); u.t1 = Math.max(u.t1, c.t); } else A.push({ t0: c.t, t1: c.t, L: [c] }); }
+    for (const a of A) { let i = Math.round(a.t0); while (i > 0 && ana[k].tip[i - 1] === 1 && a.t0 - i < 9) i--; a.a = Math.min(i, a.t0 - 1.6); i = Math.round(a.t1); while (i < ana[k].tip.length - 1 && ana[k].tip[i + 1] === 1 && i - a.t1 < 9) i++; a.b = Math.max(i, a.t1 + 1.6);
+      const dik = new Set(), par = new Set(); for (const c of a.L) for (const [ev, t] of c.ev) (t & 1 ? dik : par).add(ev); for (const e of dik) par.delete(e); const P = [...new Set([...dik, ...par].map((e) => E[e * 3]))]; a.dik = [...dik]; a.par = [...par]; a.P = P; a.win = [];
+      if (dik.size && P.length === 1) { const p = P[0], D = [...dik].map((e) => [E[e * 3 + 1] - 1, E[e * 3 + 2] + 6]).sort((x, y) => x[0] - y[0]); // kapali araliklar
+        const K = new Uint8Array(Math.round(p) * 2).fill(1), m = K.length; for (const [s, u] of D) for (let q = Math.floor(s * 2); q < (s + u) * 2; q++) K[((q % m) + m) % m] = 0; if (K.every((v) => v)) a.win = []; else { const z = K.indexOf(0); let bas = -1; for (let q = 0; q <= m; q++) { const v = q < m ? K[(z + q) % m] : 0; if (v && bas < 0) bas = q; else if (!v && bas >= 0) { a.win.push([((z + bas) % m) / 2, (q - bas) / 2]); bas = -1; } } } a.win.sort((x, y) => y[1] - x[1]); }
+      out.push({ k, a: a.a, b: a.b, t0: a.t0, t1: a.t1, P: P.length === 1 ? P[0] : 0, win: a.win.slice(0, 2), dik: a.dik.length, par: a.par.length, np: P.length, x: a.L[0].x, z: a.L[0].z, n: a.L.length }); } }
+  return out;
+}

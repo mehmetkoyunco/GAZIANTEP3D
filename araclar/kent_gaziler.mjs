@@ -1,0 +1,75 @@
+// Gaziler Caddesi: eski hamam (foto_sokak 168-171) ve Alaybey Camii (foto/alaybey 02-03, 31-35). Taban OSM; yukseklikler fotograftaki insan boyundan (~%10).
+// Hamamin zemin katindaki dukkanlar siradan bina olarak kalir (4_sehir.mjs EKB: tek kat tas), burada onlarin ustundeki tas duvar, tackapi ve kubbeler var.
+import { KentAg, TIP } from './kent_ag.mjs'; import { Mimar, kemerY } from './mimar.mjs';
+const TAS = { t: 0, r: [204, 190, 162] }, TAS2 = { t: 0, r: [186, 170, 140] }, KARA = { t: 0, r: [74, 72, 72] }, AK = { t: 0, r: [222, 212, 190] }, AHS = { t: 3, r: [120, 74, 42] }, KAF = { t: 2, r: [96, 60, 36] }, DEM = { t: 10, r: [52, 42, 38], p: 50 }, CIM = { t: 1, r: [164, 160, 152] };
+// kemerin cevresine kara-ak kilit taslari: c orta, w aciklik, ys uzengi, ya tepe, k kalinlik
+function kilit(M, c, w, ys, ya, k, n, v, no = 1, u0 = null, r = [KARA, AK]) {
+  const P = (t, e) => { const a = -Math.cos(t) * w / 2, y = kemerY(a, w / 2, ys, ya), d = Math.hypot(a / (w / 2), .35 + (y - ys) / Math.max(ya - ys, .1)); const nx = a / (w / 2) / d, ny = (.35 + (y - ys) / Math.max(ya - ys, .1)) / d; return [c + a + nx * e, y + ny * e, v]; };
+  for (let i = 0; i < n; i++) { const t0 = Math.PI * i / n, t1 = Math.PI * (i + 1) / n, m = r[i % 2]; M.yz([P(t0, 0), P(t1, 0), P(t1, k), P(t0, k)], [0, 0, no], m); }
+}
+const serit = (M, u0, u1, y0, y1, v, no, h = .36, r = [KARA, AK]) => { let i = 0; for (let y = y0; y < y1 - .02; y += h, i++) M.yz([[u0, y, v], [u1, y, v], [u1, Math.min(y1, y + h), v], [u0, Math.min(y1, y + h), v]], [0, 0, no], r[i % 2]); };
+
+export function hamam(yuk) {
+  const O = [100.98, 587.24], G = [112.80, 588.48], g = yuk(107, 589), Y = new KentAg('gaziler_hamam', 109, 577, g), M = new Mimar(Y, ...O, G[0] - O[0], G[1] - O[1], g), yer = (x, z) => { const dx = x - O[0], dz = z - O[1]; return [dx * M.a[0] + dz * M.a[1], dx * M.b[0] + dz * M.b[1]]; };
+  const TAS2 = { t: 0, r: [176, 158, 126] }, R = [[100.98, 587.24], [112.80, 588.48], [112.87, 587.92], [116.38, 588.28], [117.62, 576.44], [113.79, 576.04], [114.62, 568.18], [103.10, 566.98]].map((p) => yer(...p)), H = 6.35, alt = 3.74, L = R[1][0];
+  // cadde yuzu: dukkanlarin ustunde kesme tas duvar, sagir kucuk nisler
+  M.duvar([0, .07], [L, .07], [0, 1], alt, H, TAS2, [4.9, 7.4, 9.9].map((s) => ({ s, w: 1.05, y0: 4.45, ys: 4.95, ya: 5.5, d: .16, ic: TAS })));
+  M.kutu(-.06, L + .06, H, H + .16, -.25, .16, TAS);
+  for (let i = 1; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), no = [-d[1] / l, d[0] / l], o = (p) => [p[0] + no[0] * .06, p[1] + no[1] * .06]; if (l < .8) continue; M.duvar(o(a), o(b), no, i === 2 ? alt : 3.4, H + .1, TAS2); }
+  M.yz(R.map(([u, v]) => [u, H - .1, v]), [0, 1, 0], { t: 0, r: [170, 160, 140] }, null, [0, 1, 2, 0, 2, 5, 2, 3, 4, 2, 4, 5, 0, 5, 7, 5, 6, 7]);
+  // tackapi: kara-ak tas, isinsal dilimli yarim kubbe nisi, altta basik kemerli kapi
+  { const c = 1.9, w = 2.9, v = .42, T = 7.05, ys = 4.35, ya = 6.05, b = -.42, u0 = c - 2.35, u1 = c + 2.35;
+    M.duvar([u0, v], [u1, v], [0, 1], -1, T, TAS, [{ s: c, w, y0: -1, ys, ya, d: v - b, yan: TAS2 }]); M.kutu(u0 - .12, u1 + .12, T, T + .24, -.6, v + .12, TAS); for (const [u, n] of [[u0, -1], [u1, 1]]) M.yz([[u, -1, -1], [u, -1, v], [u, T, v], [u, T, -1]], [n, 0, 0], TAS);
+    serit(M, u0, c - w / 2, .3, ys + .4, v + .015, 1); serit(M, c + w / 2, u1, .3, ys + .4, v + .015, 1); kilit(M, c, w, ys, ya, .62, 13, v + .02);
+    M.duvar([c - w / 2, b], [c + w / 2, b], [0, 1], -1, ys, TAS2, [{ s: w / 2, w: 1.35, y0: -1, ys: 1.55, ya: 2.1, d: .35, ic: { t: 3, r: [70, 52, 40] } }]); kilit(M, c, 1.35, 1.55, 2.1, .42, 11, b + .02);
+    serit(M, c - w / 2, c + w / 2, ys - .30, ys, b + .02, 1, .3, [KARA]);
+    const n = 15, q = (i) => { const a = -Math.cos(Math.PI * i / n) * w / 2; return [c + a, kemerY(a, w / 2, ys, ya) - .01, v - .10]; }; for (let i = 0; i < n; i++) { const A = q(i), B = q(i + 1), e = Math.PI * (i + .5) / n; M.yz([[c - .12 * Math.cos(e), ys + .10 * Math.sin(e), b], A, B], [Math.cos(e) * .45, -.35, .82], i % 2 ? AK : KARA); } }
+  // soyunmalik kubbesi: sekizgen kasnak, dilimli kursuni kubbe, demir fener
+  const C = yer(108.9, 577.4), kub = (u, v, r, y0, kas, h, cam) => { M.donel(u, v, [[r + .30, y0], [r + .30, y0 + kas], [r + .10, y0 + kas + .12]], 8, TAS2, { keskin: true, a0: Math.PI / 8, a1: Math.PI / 8 + 2 * Math.PI }); return M.kubbe(u, v, r + .12, y0 + kas + .1, h, 32, CIM, { dilim: 16, hal: 9, tepe: cam ? .02 : .72 }); };
+  { const t = kub(C[0], C[1], 5.0, H - .1, .75, 3.15, 0); M.donel(C[0], C[1], [[.92, t - .16], [.92, t + .12], [.78, t + .14]], 8, DEM, { keskin: true }); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x = C[0] + Math.cos(a) * .74, z = C[1] + Math.sin(a) * .74; M.kutu(x - .05, x + .05, t + .1, t + 1.55, z - .05, z + .05, DEM); }
+    M.donel(C[0], C[1], [[.70, t + .12], [.70, t + 1.5]], 8, { t: 10, r: [150, 176, 190], p: 8 }, { keskin: true }); M.donel(C[0], C[1], [[.98, t + 1.5], [.98, t + 1.62], [.55, t + 1.92], [.0, t + 2.12]], 8, DEM, { keskin: true }); M.donel(C[0], C[1], [[.02, t + 2.1], [.02, t + 2.9]], 5, DEM); }
+  // sicaklik kubbeleri: cam gozlu, daha alcak
+  for (const [x, z, r] of [[118.4, 561.2, 3.1], [109.8, 559.6, 2.7], [106.6, 563.4, 1.2], [122.9, 556.3, 1.3]]) { const p = yer(x, z), y0 = 3.2, h = r * .62, t = kub(p[0], p[1], r, y0, .95, h, 1), RR = (r * r + h * h) / (2 * h), c = t - RR; for (const [e, n] of [[.28, 6], [.55, 10], [.80, 14]]) for (let i = 0; i < n; i++) { const f = e * r, a = (i + e * 3) / n * 2 * Math.PI, y = c + Math.sqrt(RR * RR - f * f), u = p[0] + Math.cos(a) * f, v = p[1] + Math.sin(a) * f; M.donel(u, v, [[.13, y - .06], [.13, y + .10], [.05, y + .17], [0, y + .18]], 7, { t: 10, r: [176, 196, 190], p: 12 }); } }
+  // caddenin yaya bolumu bastan basa koyu bazalt levha dosenir (foto_sokak 169-171)
+  const C1 = [[-298.84, 613.45], [-256.71, 615.82], [-250.27, 615.94], [-169.75, 610.52], [-154.21, 608.97], [-141.73, 607.42], [-120.46, 604.77], [-89.96, 600.82], [-30.05, 595.87], [10.98, 593.67], [25.76, 590.53], [85.42, 589.92], [124.93, 590.50], [168.08, 590.57], [217.38, 591.74], [252.22, 592.85]], bazalt = [];
+  for (let i = 0; i + 1 < C1.length; i++) { const a = C1[i], b = C1[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = 7.2, p = (q, s, t) => [+(q[0] + d[0] * t - d[1] * s).toFixed(2), +(q[1] + d[1] * t + d[0] * s).toFixed(2)]; bazalt.push([p(a, -e, -1), p(b, -e, 1), p(b, e, 1), p(a, e, -1)].flat()); }
+  // fotografta tackapinin bitisiginde, haritada eksik olan iki katli tas bina; hamamin arkasindaki cinarlar ve cam
+  // hamamin zemin kati: tackapinin yeri oyuk, gerisi dukkan. Guney sira: gölgelikleri fotografta gorunen, haritada eksik dukkanlar (boylari tahmin)
+  const W = (u, v) => M.xz(u, v).map((q) => +q.toFixed(2)), n7 = R[7], bina = (r, k) => ({ t: { building: 'yes', 'building:levels': '' + k }, r, sehir: 1 }), sira = (a, b, k) => bina([a, 595.7, b, 595.75, b, 606.4, a, 606.35], k);
+  return { ag: [Y], alan: { bazalt, sil: [204955], dukYok: [[...W(2.2, -1), 1.2]], ek: [bina([[4.32, 0], ...R.slice(1), [n7[0] / -n7[1], -1], [4.32, -1]].flatMap(([u, v]) => W(u, v)), 1), bina([84.35, 579.15, 100.3, 579.1, 100.75, 587.25, 84.35, 588.3], 2), sira(66, 79.4, 2), sira(79.5, 92.4, 1), sira(92.5, 106.4, 2), sira(106.5, 118.8, 2)], agac: [[99.5, 562.5, 0, 1.25], [101.2, 548.5, 0, 1.35], [112, 547.5, 0, 1.3], [122, 549, 1, 1.25], [128.5, 556, 0, 1.15], [96, 552, 1, 1.35]] } };
+}
+
+export function alaybey(yuk) {
+  const O = [-39.3, 605.58], g = yuk(-22, 604), Y = new KentAg('alaybey', -22, 615, g), M = new Mimar(Y, ...O, 34.2, .35, g), L = 34.4, W = 18.7, H = 6.5, PV = 4.7, t = .8;
+  const pen = (s, k = 1) => ({ s, w: 1.05 * k, y0: 1.0, ys: 2.75, ya: 2.75, d: .32, ic: KAF, yan: TAS }), ust = (s) => ({ s, w: .72, y0: 4.35, ys: 5.35, ya: 5.35, d: .25, ic: KAF });
+  // son cemaat yeri: caddeye bakan bes sivri kemer, kara-ak ayaklar
+  const nk = 5, ar = L / nk, w = 5.05, kem = Array.from({ length: nk }, (_, i) => ({ s: (i + .5) * ar, w, y0: .15, ys: 2.35, ya: 5.35, d: t, n: 16 }));
+  M.duvar([0, 0], [L, 0], [0, -1], -1, H, TAS, kem.map((q) => ({ ...q }))); M.duvar([0, t], [L, t], [0, 1], .15, H, TAS, kem.map((q) => ({ ...q, d: 0 })));
+  for (let i = 0; i <= nk; i++) { const a = Math.max(0, i * ar - (ar - w) / 2), b = Math.min(L, i * ar + (ar - w) / 2); serit(M, a, b, .15, 2.35, -.015, -1, .40); for (const [u, n] of [[a, -1], [b, 1]]) if (u > .01 && u < L - .01) { let k = 0; for (let y = .15; y < 2.3; y += .4, k++) M.yz([[u + n * .012, y, 0], [u + n * .012, y, t], [u + n * .012, y + .4, t], [u + n * .012, y + .4, 0]], [n, 0, 0], k % 2 ? AK : KARA); } }
+  for (const q of kem) kilit(M, q.s, w, 2.35, 5.35, .42, 19, -.018, -1);
+  M.yz([[0, .15, 0], [L, .15, 0], [L, .15, PV], [0, .15, PV]], [0, 1, 0], { t: 6, r: [150, 144, 136] }); M.yz([[0, H - .55, t], [L, H - .55, t], [L, H - .55, PV], [0, H - .55, PV]], [0, -1, 0], { t: 10, r: [104, 62, 36], p: 60 });
+  // harim duvarlari
+  const k0 = L / 2, on = [4.2, 9.4, L - 9.4, L - 4.2];
+  M.duvar([0, PV], [L, PV], [0, -1], .15, H, AK, [{ s: k0, w: 1.75, y0: .15, ys: 2.75, ya: 3.35, d: .5, ic: AHS, yan: KARA }, ...on.map((s) => pen(s))]);
+  serit(M, k0 - 1.75, k0 - .875, .15, 5.6, PV - .02, -1, .36); serit(M, k0 + .875, k0 + 1.75, .15, 5.6, PV - .02, -1, .36); serit(M, k0 - .875, k0 + .875, 4.0, 4.9, PV - .02, -1, .30); kilit(M, k0, 1.75, 2.75, 3.35, .55, 13, PV - .03, -1); for (const s of on) M.yz([[s - .8, 2.75, PV - .02], [s + .8, 2.75, PV - .02], [s + .8, 3.15, PV - .02], [s - .8, 3.15, PV - .02]], [0, 0, -1], KARA);
+  M.duvar([L, W], [0, W], [0, 1], -1.5, H, TAS, [3.6, 9.6, 17.2, 24.8, 30.8].flatMap((s) => [pen(s), ust(s)])); // kible duvari, payandalar ve sagir kemerler
+  for (const u of [6.6, 13.4, 21.0, 27.8]) { const a = u - .85, b = u + .85, q = W + 1.75, yb = 4.7, yt = 5.7; M.yz([[a, -1.5, q], [b, -1.5, q], [b, yb, q], [a, yb, q]], [0, 0, 1], TAS2); for (const [x, n] of [[a, -1], [b, 1]]) M.yz([[x, -1.5, W], [x, -1.5, q], [x, yb, q], [x, yt, W]], [n, 0, 0], TAS2); M.yz([[a, yb, q], [b, yb, q], [b, yt, W], [a, yt, W]], [0, .87, .49], TAS); }
+  for (const s of [3.6, 9.6, 17.2, 24.8, 30.8]) kilit(M, L - s, 2.6, 4.4, 5.95, .24, 9, W + .02, 1, null, [TAS2, TAS2]);
+  M.duvar([0, W], [0, 0], [-1, 0], -1.5, H, TAS, [2.6, 7.4, 12].flatMap((s) => [pen(s), ust(s)])); M.duvar([L, 0], [L, W], [1, 0], -1.5, H, TAS, [6.9, 11.4, 16.2].flatMap((s) => [pen(s), ust(s)]));
+  // kiremitli kirma cati, ahsap alinli genis sacak
+  { const e = 1.15, K = [[-e, -e], [L + e, -e], [L + e, W + e], [-e, W + e]], y = H - .18, h = 2.7, m = W / 2, r0 = [m, m], r1 = [L - m, m], q = (p, yy) => M.q(p[0], yy, p[1]), n = (a, b) => { const v = M.n(a, 0, b), l = Math.hypot(h, m + e); return [v[0] * h / l, (m + e) / l, v[2] * h / l]; }, KIR = [178, 104, 76];
+    const yuz = (P, nn, uv) => Y.yuz(P, nn, KIR, TIP.kiremit, uv); yuz([q(K[0], y), q(K[1], y), q(r1, y + h), q(r0, y + h)], n(0, -1), [[0, 11], [L + 2 * e, 11], [L - m + e, 0], [m + e, 0]]); yuz([q(K[2], y), q(K[3], y), q(r0, y + h), q(r1, y + h)], n(0, 1), [[0, 11], [L + 2 * e, 11], [L - m + e, 0], [m + e, 0]]); yuz([q(K[1], y), q(K[2], y), q(r1, y + h)], n(1, 0), [[0, 11], [W + 2 * e, 11], [m + e, 0]]); yuz([q(K[3], y), q(K[0], y), q(r0, y + h)], n(-1, 0), [[0, 11], [W + 2 * e, 11], [m + e, 0]]);
+    const SAC = { t: 10, r: [122, 72, 42], p: 60 }, ic = [[0, 0], [L, 0], [L, W], [0, W]]; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, a = K[i], b = K[j], c = ic[j], d = ic[i], no = [[0, -1], [1, 0], [0, 1], [-1, 0]][i]; M.yz([[a[0], y - .02, a[1]], [b[0], y - .02, b[1]], [c[0], y + .02, c[1]], [d[0], y + .02, d[1]]], [0, -1, 0], SAC); M.yz([[a[0], y - .16, a[1]], [b[0], y - .16, b[1]], [b[0], y + .06, b[1]], [a[0], y + .06, a[1]]], [no[0], 0, no[1]], { t: 10, r: [92, 54, 34], p: 60 }); } }
+  // minare: dogu ucta kare kaide, cok yuzlu tas govde, oymali serefe, yildiz kafes korkuluk
+  { const u = L + 1.6, v = 3.0, T = TAS, K2 = { t: 0, r: [214, 200, 174] }; M.kutu(u - 1.45, u + 1.45, -1.5, 7.4, v - 1.45, v + 1.45, T); M.donel(u, v, [[1.98, 7.4], [1.28, 9.0]], 8, T, { keskin: true, a0: Math.PI / 8, a1: Math.PI / 8 + 2 * Math.PI }); M.donel(u, v, [[1.36, 9.0], [1.36, 9.3], [1.12, 9.45], [1.06, 18.4]], 12, K2, { keskin: true });
+    M.donel(u, v, [[1.12, 18.4], [1.20, 18.7], [1.16, 18.85], [1.34, 19.2], [1.30, 19.35], [1.55, 19.75], [1.52, 19.9], [1.82, 20.35], [1.92, 20.5], [1.92, 20.72]], 16, T, { keskin: true }); M.donel(u, v, [[.9, 20.72], [1.92, 20.72]].reverse(), 16, T); M.donel(u, v, [[1.80, 20.72], [1.80, 21.62]], 8, { t: 2, r: [206, 194, 170] }, { keskin: true, a0: Math.PI / 8, a1: Math.PI / 8 + 2 * Math.PI }); M.donel(u, v, [[1.92, 21.6], [1.92, 21.74], [1.70, 21.76]], 8, T, { keskin: true, a0: Math.PI / 8, a1: Math.PI / 8 + 2 * Math.PI });
+    for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4, x = u + Math.cos(a) * 1.86, z = v + Math.sin(a) * 1.86; M.kutu(x - .10, x + .10, 20.7, 21.95, z - .10, z + .10, T); } M.donel(u, v, [[.88, 20.7], [.84, 25.4], [1.02, 25.6], [1.02, 25.8]], 12, K2, { keskin: true }); M.donel(u, v, [[1.02, 25.8], [.62, 27.6], [.06, 29.6]], 12, { t: 1, r: [176, 176, 172] }, { dilim: 12 }); M.alem(u, v, 29.5, 1.5, { t: 5, r: [214, 170, 70] }); }
+  // sadirvan: guneydeki avluda, dort kare tas ayak ustunde kiremitli cati
+  { const u = 22, v = 27.2, a = 3.9, b = 2.6; for (const x of [-1, 1]) for (const z of [-1, 1]) { const c = u + x * 2.5, d = v + z * 1.3; M.kutu(c - .42, c + .42, -1, 2.55, d - .42, d + .42, TAS2); } M.kutu(u - 2.1, u + 2.1, -1, .95, v - .75, v + .75, TAS, { mu: { t: 11, r: [70, 110, 120] } }); for (let i = 0; i < 8; i++) M.kutu(u - 2.6 + i * .75 - .16, u - 2.6 + i * .75 + .16, -.5, .42, v + 1.62, v + 1.94, TAS2);
+    const q = (x, y, z) => M.q(u + x, y, v + z), KIR = [176, 100, 72], n = (x, z) => { const k = M.n(x, 0, z); return [k[0] * .42, .9, k[2] * .42]; }; for (const s of [-1, 1]) Y.yuz([q(-a, 2.5, s * b), q(a, 2.5, s * b), q(a - 1.7, 3.75, 0), q(1.7 - a, 3.75, 0)], n(0, s), KIR, TIP.kiremit, [[0, 3], [2 * a, 3], [2 * a - 1.7, 0], [1.7, 0]]); for (const s of [-1, 1]) Y.yuz([q(s * a, 2.5, -b), q(s * a, 2.5, b), q(s * (a - 1.7), 3.75, 0)], n(s, 0), KIR, TIP.kiremit, [[0, 3], [2 * b, 3], [b, 0]]);
+    M.kutu(u - a, u + a, 2.32, 2.5, v - b, v + b, { t: 10, r: [110, 64, 38], p: 60 }, { alt: 1 }); }
+  // yagmur borulari
+  Y.bolum = 'yakin'; for (const [u, v] of [[-.12, .4], [-.12, W - .4], [L + .12, W - .4], [10.1, W + .12], [24.4, W + .12]]) { const p = M.q(u, 0, v); Y.boru([[p[0], g - .2, p[2]], [p[0], g + H - .3, p[2]]], .06, 6, [150, 152, 154], { kapak: false }); }
+  Y.uzak = { yakin: [0, 160] }; const k = (u, v) => { const p = M.xz(u, v); return [+p[0].toFixed(2), +p[1].toFixed(2)]; };
+  return { ag: [Y], alan: { sil: [12471], ek: [{ t: { building: 'mosque', 'building:levels': '2' }, r: [k(0, 0), k(L, 0), k(L, W), k(0, W)].flat(), h: 8 }, { t: { building: 'mosque', 'building:levels': '6' }, r: [k(L + .15, 1.55), k(L + 3.05, 1.55), k(L + 3.05, 4.45), k(L + .15, 4.45)].flat(), h: 24 }] } };
+}

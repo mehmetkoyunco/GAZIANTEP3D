@@ -1,0 +1,17 @@
+# Indirilen ham veri, Godot programi ve deneme goruntuleri
+/indirilen/
+/motor/
+/goruntu/
+/dagitim/
+
+# Ara dosyalar araclar/ ile yeniden uretilir; yalniz fotograf kunyeleri depoda durur
+/veri/*
+!/veri/foto_sokak.json
+!/veri/foto_tramvay.txt
+!/veri/foto_kent_liste.json
+
+# Oyun verisi 1,2 GB: Releases sayfasindan indirilir
+/oyun/veri/
+
+.godot/
+__pycache__/

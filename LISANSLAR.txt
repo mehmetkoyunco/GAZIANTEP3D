@@ -1,0 +1,733 @@
+﻿GAZİANTEP3D - KULLANILAN KAYNAKLAR VE İZİNLERİ
+
+1) HARİTA
+   © OpenStreetMap katkıcıları. Açık Veritabanı Lisansı (ODbL 1.0): https://www.openstreetmap.org/copyright
+   Oyundaki sokak ve bina verisi (oyun/veri klasörü) bu haritadan üretildi ve aynı izinle paylaşılır.
+
+2) ARAZİ YÜKSEKLİĞİ
+   Copernicus DEM GLO-30. © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018,
+   COPERNICUS kapsamında Avrupa Birliği ve ESA tarafından sağlanmıştır; tüm hakları saklıdır.
+
+2b) BELEDİYENİN AÇIK VERİSİ
+   Trafik ışıklarının, basmalı yaya ışıklarının, yeşil dalga caddelerinin, kırmızı ışık ve hız kameralarının, otobüs
+   duraklarının, kasislerin, yol kenarı otoparklarının, GaziBis istasyonlarının ve bisiklet bakım noktalarının yeri, adı ve
+   sayısı: Gaziantep Büyükşehir Belediyesi Açık Veri Portalı, https://acikveri.gaziantep.bel.tr
+   Gaziantep Açık Veri Lisansı ile kullanıldı: https://acikveri.gaziantep.bel.tr/license
+   Yapılan değişiklik: noktalar haritadaki en yakın yola oturtuldu; kayıtta yeri yazmayan kasisler adı geçen sokağa eşit
+   aralıkla dizildi; durak adlarındaki tanınmış ticari markaların yerine caddenin adı yazıldı. Belediye bu oyunun ortağı değildir,
+   oyunu onaylamış ya da desteklemiş sayılmaz.
+
+2c) İŞLETME KAYITLARI
+   Dükkânların yeri ve türü: Overture Maps Foundation, Places, sürüm 2026-12-16.0, https://overturemaps.org
+   Kaynakları ve izinleri (https://docs.overturemaps.org/attribution/):
+   - Meta, Microsoft, Uberall ve Overture'ın kendi kayıtları: CDLA-Permissive-2.0, https://cdla.dev/permissive-2-0/
+   - Foursquare kayıtları: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+     Telif: Foursquare Labs, Inc. Foursquare verisi Overture biçimine çevrilmiştir.
+   - AllThePlaces kayıtları: CC0 1.0, https://www.alltheplaces.xyz
+   Yapılan değişiklik: kayıtların yalnızca yeri ve türü kullanıldı; işletme adları, telefonları ve e-postaları oyunda yoktur.
+   Konumlar adreslerdeki sokakla karşılaştırıldı, tekrarlar ve güvenilmeyenler çıkarıldı, her kayıt yakınındaki binanın zemin
+   katına oturtuldu. Bu kurumlar oyunun ortağı değildir, oyunu onaylamış ya da desteklemiş sayılmaz.
+
+3) OYUN MOTORU
+   Godot Engine 4.8, MIT lisansı: https://godotengine.org/license
+
+4) KALE VE CAMİ TAŞLARI
+   oyun/doku/kale_renk.png ve oyun/doku/kale_kabart.png dosyaları aşağıdaki fotoğraflardan üretildi.
+   Yapılan değişiklik: bakış açısı düzeltildi, güneş ışığı ayıklandı, taşlar kesilip yeniden dizildi.
+   Bu iki dosya da aynı izinle (CC BY-SA 4.0) paylaşılır: https://creativecommons.org/licenses/by-sa/4.0
+
+   - Gaziantep Castle Inside central area in 2019 4449.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_Inside_central_area_in_2019_4449.jpg
+
+   - Gaziantep Castle view from outside east side in 2025 9516.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_east_side_in_2025_9516.jpg
+
+   - Gaziantep Castle view from outside in 2024 8019.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_in_2024_8019.jpg
+
+   - Gaziantep Castle view from outside in 2024 8021.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_in_2024_8021.jpg
+
+   - Gaziantep Castle view from outside south side in 2025 1384.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_south_side_in_2025_1384.jpg
+
+   - Gaziantep Castle view from outside south side in 2025 9509.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_south_side_in_2025_9509.jpg
+
+   - Gaziantep Kalesi 4696.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Kalesi_4696.jpg
+
+   - Gaziantep Kurtuluş Cami in 2004 8519.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Kurtulu%C5%9F_Cami_in_2004_8519.jpg
+
+5) DÜKKÂN VİTRİNLERİ
+   oyun/doku/vitrin.png dosyasındaki çarşı vitrinleri (bakır, sedef, baharat, yemeni, kuruyemiş...) aşağıdaki
+   Gaziantep fotoğraflarından üretildi. Yapılan değişiklik: fotoğraflardan parçalar kesildi, renkleri ayarlandı
+   ve çizilmiş vitrinlerin içine yerleştirildi. Modern dükkânların içi (oyun/doku/dukkan.png) bilgisayarda üç boyutlu
+   kurulup çizildi (araclar/2g_dukkan.gd); fırın tepsilerinde ve bazı duvar resimlerinde aynı fotoğraflardan parçalar var.
+   Bu iki dosya da aynı izinle (CC BY-SA 4.0) paylaşılır: https://creativecommons.org/licenses/by-sa/4.0
+
+   - Şahinbey 2025 06.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_06.jpg
+
+   - Şahinbey 2025 07.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_07.jpg
+
+   - Şahinbey 2025 09.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_09.jpg
+
+   - Şahinbey 2025 10.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_10.jpg
+
+   - Şahinbey 2025 12.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_12.jpg
+
+   - Şahinbey 2025 14.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_14.jpg
+
+   - Şahinbey 2025 15.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_15.jpg
+
+   - Şahinbey 2025 21.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_21.jpg
+
+   - Şahinbey 2025 37.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_37.jpg
+
+   - Şahinbey 2025 38.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_38.jpg
+
+   - Gaziantep in 2025 1427.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_in_2025_1427.jpg
+
+   - Gaziantep - panoramio - HALUK COMERTEL (5).jpg
+     Çeken: HALUK COMERTEL, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+     https://commons.wikimedia.org/wiki/File:Gaziantep_-_panoramio_-_HALUK_COMERTEL_(5).jpg
+
+6) HANLAR, ZİNCİRLİ BEDESTEN VE BAKIRCILAR ÇARŞISI
+   oyun/doku/han_renk.png ve oyun/doku/han_kabart.png dosyalarındaki taş, kilim, mermer ve kuru biber yüzleri
+   aşağıdaki fotoğraflardan üretildi. Yapılan değişiklik: fotoğraflardan parçalar kesildi, gölge ve ışık
+   ayıklandı, renkleri ayarlandı ve kenarları uyacak biçimde yeniden dizildi. Ahşap, bakır oyması, çuval, hasır ve yazılar çizimdir.
+   Bu iki dosya da aynı izinle (CC BY-SA 4.0) paylaşılır: https://creativecommons.org/licenses/by-sa/4.0
+
+   - Gaziantep Kürkçü Hanı in 2025 1421.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_1421.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0448.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0448.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2024 8044.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2024_8044.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 1425.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_1425.jpg
+
+   - Şahinbey 2025 15.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_15.jpg
+
+   - Gaziantep Markets in 2024 0435.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Markets_in_2024_0435.jpg
+
+   - Spice Bazaar - Gaziantep City - Turkey (15767930209).jpg
+     Çeken: Esin Üstün from Istanbul, Turkey, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+     https://commons.wikimedia.org/wiki/File:Spice_Bazaar_-_Gaziantep_City_-_Turkey_(15767930209).jpg
+
+   - Şahinbey 2025 37.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_37.jpg
+
+7) YALNIZ ÖLÇÜ ALMAK İÇİN BAKILAN FOTOĞRAFLAR (oyunun içinde yoktur)
+
+   - Damage in Kurtuluş Mosque after the 7.8 magnitude earthquake in Turkey.jpg
+     Çeken: Orhan Erkılıç (VOA), Public domain
+     https://commons.wikimedia.org/wiki/File:Damage_in_Kurtulu%C5%9F_Mosque_after_the_7.8_magnitude_earthquake_in_Turkey.jpg
+
+   - Gaziantep Kurtuluş Mosque in 2007 0441.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Kurtulu%C5%9F_Mosque_in_2007_0441.jpg
+
+   - Gaziantep Kurtuluş Mosque in 2019 4541.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Kurtulu%C5%9F_Mosque_in_2019_4541.jpg
+
+   - Gaziantep Kurtuluş Mosque in 2019 4552.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Kurtulu%C5%9F_Mosque_in_2019_4552.jpg
+
+   - Gaziantep Castle - 2014.10 - panoramio.jpg
+     Çeken: rheins, CC BY 3.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_-_2014.10_-_panoramio.jpg
+
+   - Gaziantep Castle view from outside east side in 2025 1391.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_east_side_in_2025_1391.jpg
+
+   - Gaziantep Castle view from outside in 2011 1647.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_in_2011_1647.jpg
+
+   - Gaziantep Castle view from outside north side in 2025 1402.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_north_side_in_2025_1402.jpg
+
+   - Gaziantep Castle view from outside west side in 2025 9519.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_view_from_outside_west_side_in_2025_9519.jpg
+
+   - Gaziantep kalesi.jpg
+     Çeken: Acar54, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_kalesi.jpg
+
+   Hanların, bedestenin ve çarşının ölçüsü, biçimi ve eşyası için bakılanlar:
+
+   - A jam-packed bazaar in Gaziantep Türkiye.jpg
+     Çeken: Qrdaaa, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:A_jam-packed_bazaar_in_Gaziantep_T%C3%BCrkiye.jpg
+
+   - Bayazhan Gaziantep City Museum 2133.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2133.jpg
+
+   - Bayazhan Gaziantep City Museum 2135.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2135.jpg
+
+   - Bayazhan Gaziantep City Museum 2136.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2136.jpg
+
+   - Bayazhan Gaziantep City Museum 2143.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2143.jpg
+
+   - Bayazhan Gaziantep City Museum 2144.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2144.jpg
+
+   - Bayazhan Gaziantep City Museum 2145.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2145.jpg
+
+   - Bayazhan Gaziantep City Museum 2146.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2146.jpg
+
+   - Bayazhan Gaziantep City Museum 2147.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_2147.jpg
+
+   - Bayazhan Gaziantep City Museum 7210.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_7210.jpg
+
+   - Bayazhan Gaziantep City Museum 7212.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Bayazhan_Gaziantep_City_Museum_7212.jpg
+
+   - Display of Nuts for Sale on Street - Gaziantep (Antep) - Turkey (5768993642) (2).jpg
+     Çeken: Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+     https://commons.wikimedia.org/wiki/File:Display_of_Nuts_for_Sale_on_Street_-_Gaziantep_(Antep)_-_Turkey_(5768993642)_(2).jpg
+
+   - Gaziantep baharat çarşısı 1.JPG
+     Çeken: Seksen iki yüz kırk beş, Public domain
+     https://commons.wikimedia.org/wiki/File:Gaziantep_baharat_%C3%A7ar%C5%9F%C4%B1s%C4%B1_1.JPG
+
+   - Gaziantep bakircilar carsisi usta.jpg
+     Çeken: Erhanaydin6428, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_bakircilar_carsisi_usta.jpg
+
+   - Gaziantep Bayazhan City Museum in 2008 7211.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bayazhan_City_Museum_in_2008_7211.jpg
+
+   - Gaziantep Bayazhan City Museum in 2008 7213.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bayazhan_City_Museum_in_2008_7213.jpg
+
+   - Gaziantep Bayazhan City Museum in 2011 2137.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bayazhan_City_Museum_in_2011_2137.jpg
+
+   - Gaziantep Bayazhan City Museum in 2011 2138.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bayazhan_City_Museum_in_2011_2138.jpg
+
+   - Gaziantep Bayazhan City Museum in 2011 2142.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bayazhan_City_Museum_in_2011_2142.jpg
+
+   - Gaziantep Bedesten Sokak in 2024 8051.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bedesten_Sokak_in_2024_8051.jpg
+
+   - Gaziantep Bedesten Sokak in 2024 8052.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bedesten_Sokak_in_2024_8052.jpg
+
+   - Gaziantep Bedesten Sokak in 2024 8056.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Bedesten_Sokak_in_2024_8056.jpg
+
+   - Gaziantep Blacksmiths (14359949854).jpg
+     Çeken: Roberto Ciucci, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Blacksmiths_(14359949854).jpg
+
+   - Gaziantep castle street.JPG
+     Çeken: Mxcil, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+     https://commons.wikimedia.org/wiki/File:Gaziantep_castle_street.JPG
+
+   - Gaziantep Castle View outside market in 2004 8297.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_View_outside_market_in_2004_8297.jpg
+
+   - Gaziantep Castle View outside market in 2004 8305.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_View_outside_market_in_2004_8305.jpg
+
+   - Gaziantep Castle View outside market in 2004 8311.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Castle_View_outside_market_in_2004_8311.jpg
+
+   - Gaziantep Gaziantep Markets in 2011 2280.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Gaziantep_Markets_in_2011_2280.jpg
+
+   - Gaziantep Gaziantep Markets in 2011 2282.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Gaziantep_Markets_in_2011_2282.jpg
+
+   - Gaziantep Gaziantep Markets in 2011 2285.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Gaziantep_Markets_in_2011_2285.jpg
+
+   - Gaziantep Gaziantep Markets in 2011 2286.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Gaziantep_Markets_in_2011_2286.jpg
+
+   - Gaziantep Gaziantep Markets in 2011 2287.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Gaziantep_Markets_in_2011_2287.jpg
+
+   - Gaziantep Inceoğlu han in 2008 6891.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_han_in_2008_6891.jpg
+
+   - Gaziantep Inceoğlu han in 2008 6892.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_han_in_2008_6892.jpg
+
+   - Gaziantep Inceoğlu han in 2008 6895.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_han_in_2008_6895.jpg
+
+   - Gaziantep Inceoğlu han in 2008 6896.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_han_in_2008_6896.jpg
+
+   - Gaziantep Inceoğlu han in 2008 6897.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_han_in_2008_6897.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2004 8405.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2004_8405.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2004 8406.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2004_8406.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2004 8407.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2004_8407.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2008 6894.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2008_6894.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2024 8045.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2024_8045.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2024 8046.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2024_8046.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2024 8047.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2024_8047.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2024 8048.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2024_8048.jpg
+
+   - Gaziantep Inceoğlu Hanı in 2024 8049.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Inceo%C4%9Flu_Han%C4%B1_in_2024_8049.jpg
+
+   - Gaziantep Kürkçü Hanı in 2024 8075.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2024_8075.jpg
+
+   - Gaziantep Kürkçü Hanı in 2024 8076.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2024_8076.jpg
+
+   - Gaziantep Kürkçü Hanı in 2024 8077.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2024_8077.jpg
+
+   - Gaziantep Kürkçü Hanı in 2024 8078.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2024_8078.jpg
+
+   - Gaziantep Kürkçü Hanı in 2024 8079.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2024_8079.jpg
+
+   - Gaziantep Kürkçü Hanı in 2024 8080.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2024_8080.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 1422.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_1422.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 1423.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_1423.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 1424.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_1424.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 9556.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_9556.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 9557.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_9557.jpg
+
+   - Gaziantep Kürkçü Hanı in 2025 9558.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_K%C3%BCrk%C3%A7%C3%BC_Han%C4%B1_in_2025_9558.jpg
+
+   - Gaziantep Markets in 2024 0433.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Markets_in_2024_0433.jpg
+
+   - Gaziantep Markets in 2024 0434.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Markets_in_2024_0434.jpg
+
+   - Gaziantep Markets in 2024 0436.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Markets_in_2024_0436.jpg
+
+   - Gaziantep Markets in 2024 0438.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Markets_in_2024_0438.jpg
+
+   - Gaziantep Mevlevi Museum 1818.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevi_Museum_1818.jpg
+
+   - Gaziantep Mevlevi Museum 1819.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevi_Museum_1819.jpg
+
+   - Gaziantep Mevlevihanesi 01.jpg
+     Çeken: Satirdan kahraman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevihanesi_01.jpg
+
+   - Gaziantep Mevlevihanesi 02.jpg
+     Çeken: Satirdan kahraman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevihanesi_02.jpg
+
+   - Gaziantep Mevlevihanesi 03.jpg
+     Çeken: Satirdan kahraman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevihanesi_03.jpg
+
+   - Gaziantep Mevlevihanesi 04.jpg
+     Çeken: Satirdan kahraman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevihanesi_04.jpg
+
+   - Gaziantep Mevlevihanesi 05.jpg
+     Çeken: Satirdan kahraman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Mevlevihanesi_05.jpg
+
+   - Gaziantep Old New Han in 2019 4501.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Old_New_Han_in_2019_4501.jpg
+
+   - Gaziantep Old New Han in 2019 4502.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Old_New_Han_in_2019_4502.jpg
+
+   - Gaziantep Old New Han in 2019 4503.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Old_New_Han_in_2019_4503.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0444.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0444.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0445.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0445.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0446.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0446.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0447.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0447.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0449.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0449.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 0450.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_0450.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 8082.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_8082.jpg
+
+   - Gaziantep Pürsefa Hanı in 2024 8084.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_P%C3%BCrsefa_Han%C4%B1_in_2024_8084.jpg
+
+   - Gaziantep Ruined unidentified han 2011 1747.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Ruined_unidentified_han_2011_1747.jpg
+
+   - Gaziantep Ruined unidentified han 2011 1748.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Ruined_unidentified_han_2011_1748.jpg
+
+   - Gaziantep Ruined unidentified han 2011 1749.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Ruined_unidentified_han_2011_1749.jpg
+
+   - Gaziantep shops.JPG
+     Çeken: Mxcil, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+     https://commons.wikimedia.org/wiki/File:Gaziantep_shops.JPG
+
+   - Gaziantep Smiths in 2004 8379.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8379.jpg
+
+   - Gaziantep Smiths in 2004 8389.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8389.jpg
+
+   - Gaziantep Smiths in 2004 8393.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8393.jpg
+
+   - Gaziantep Smiths in 2004 8394.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8394.jpg
+
+   - Gaziantep Smiths in 2004 8395.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8395.jpg
+
+   - Gaziantep Smiths in 2004 8398.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8398.jpg
+
+   - Gaziantep Smiths in 2004 8399.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2004_8399.jpg
+
+   - Gaziantep Smiths in 2008 7160.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2008_7160.jpg
+
+   - Gaziantep Smiths in 2008 7162.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2008_7162.jpg
+
+   - Gaziantep Smiths in 2008 7163.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2008_7163.jpg
+
+   - Gaziantep Smiths in 2008 7166.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Smiths_in_2008_7166.jpg
+
+   - Gaziantep street large.jpg
+     Çeken: annette von spiegel. The original uploader was Miss-mirror at German Wikipedia., CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/)
+     https://commons.wikimedia.org/wiki/File:Gaziantep_street_large.jpg
+
+   - Gaziantep Tinners and smiths workshops in 2004 8276.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Tinners_and_smiths_workshops_in_2004_8276.jpg
+
+   - Gaziantep Tütün Hanı in 2024 0439.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_T%C3%BCt%C3%BCn_Han%C4%B1_in_2024_0439.jpg
+
+   - Gaziantep Tütün Hanı in 2024 0440.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_T%C3%BCt%C3%BCn_Han%C4%B1_in_2024_0440.jpg
+
+   - Gaziantep Tütün Hanı in 2024 0441.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_T%C3%BCt%C3%BCn_Han%C4%B1_in_2024_0441.jpg
+
+   - Gaziantep Tütün Hanı in 2024 0442.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_T%C3%BCt%C3%BCn_Han%C4%B1_in_2024_0442.jpg
+
+   - Gaziantep Tütün Hanı in 2024 8073.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_T%C3%BCt%C3%BCn_Han%C4%B1_in_2024_8073.jpg
+
+   - Gaziantep Unidentified han in 2025 9544 merged2.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9544_merged2.jpg
+
+   - Gaziantep Unidentified han in 2025 9544.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9544.jpg
+
+   - Gaziantep Unidentified han in 2025 9545.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9545.jpg
+
+   - Gaziantep Unidentified han in 2025 9546.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9546.jpg
+
+   - Gaziantep Unidentified han in 2025 9547.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9547.jpg
+
+   - Gaziantep Unidentified han in 2025 9548.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9548.jpg
+
+   - Gaziantep Unidentified han in 2025 9549.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9549.jpg
+
+   - Gaziantep Unidentified han in 2025 9550.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Unidentified_han_in_2025_9550.jpg
+
+   - Gaziantep Yem Iş Han in 2011 2261.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Yem_I%C5%9F_Han_in_2011_2261.jpg
+
+   - Gaziantep Yem Iş Han in 2011 2262.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Yem_I%C5%9F_Han_in_2011_2262.jpg
+
+   - Gaziantep Yem Iş Han in 2025 9525.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Yem_I%C5%9F_Han_in_2025_9525.jpg
+
+   - Gaziantep Yem Iş Han in 2025 9526.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Yem_I%C5%9F_Han_in_2025_9526.jpg
+
+   - Gaziantep Yem Iş Han in 2025 9527.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantep_Yem_I%C5%9F_Han_in_2025_9527.jpg
+
+   - Gaziantrep Gümrük Han in 2004 8410.jpg
+     Çeken: Dosseman, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:Gaziantrep_G%C3%BCmr%C3%BCk_Han_in_2004_8410.jpg
+
+   - Market for wooden utensils - Gaziantep City - Turkey (15783041649).jpg
+     Çeken: Esin Üstün from Istanbul, Turkey, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+     https://commons.wikimedia.org/wiki/File:Market_for_wooden_utensils_-_Gaziantep_City_-_Turkey_(15783041649).jpg
+
+   - Spice Market In Gaziantep - 2014.10 - panoramio.jpg
+     Çeken: rheins, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+     https://commons.wikimedia.org/wiki/File:Spice_Market_In_Gaziantep_-_2014.10_-_panoramio.jpg
+
+   - Tütün Hanı Gece.JPG
+     Çeken: gkn_goki, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+     https://commons.wikimedia.org/wiki/File:T%C3%BCt%C3%BCn_Han%C4%B1_Gece.JPG
+
+   - Young Girls Chat outside a Bedding Shop - Gaziantep (Antep) - Turkey (5769001230).jpg
+     Çeken: Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+     https://commons.wikimedia.org/wiki/File:Young_Girls_Chat_outside_a_Bedding_Shop_-_Gaziantep_(Antep)_-_Turkey_(5769001230).jpg
+
+   - Zincirli Bedesten Gaziantep TÜRKİYE - panoramio (1).jpg
+     Çeken: Emin Başar ÖZDEMİR, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+     https://commons.wikimedia.org/wiki/File:Zincirli_Bedesten_Gaziantep_T%C3%9CRK%C4%B0YE_-_panoramio_(1).jpg
+
+   - Zincirli Bedesten Gaziantep TÜRKİYE - panoramio.jpg
+     Çeken: Emin Başar ÖZDEMİR, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+     https://commons.wikimedia.org/wiki/File:Zincirli_Bedesten_Gaziantep_T%C3%9CRK%C4%B0YE_-_panoramio.jpg
+
+   - Şahinbey 2025 01.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_01.jpg
+
+   - Şahinbey 2025 02.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_02.jpg
+
+   - Şahinbey 2025 03.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_03.jpg
+
+   - Şahinbey 2025 04.jpg
+     Çeken: KaramürverÖzü, CC BY-SA 4.0
+     https://commons.wikimedia.org/wiki/File:%C5%9Eahinbey_2025_04.jpg
+
+   Yolların, kaldırımların, trafik ışıklarının ve binaların rengi ile biçimi için Wikimedia Commons'taki
+   134 açık lisanslı Gaziantep fotoğrafına daha bakıldı; hiçbiri oyunun içinde yoktur. Tam liste (çeken, izin,
+   adres): veri/foto_sokak.json. Çekenler: Adam Jones from Kelowna, BC, Canada, AKRAM AHMAD SPC, Ben Bender, Ceylan Hasan, cuneyt ozcakmak, Dosseman, Edwin Gortemulder, Emin Başar ÖZDEMİR, Emz12, Gaziantepevdeneve, HALUK COMERTEL, Hüseyin Öcal, KaramürverÖzü, karpidis from Piraeus, Greece, Lacivert71, Mxcil, nami yildirim, Nevit Dilmen (talk), Orhan Erkılıç, ToprakM, YG01, ®ha5, Çelik Ticaret.
+
+   Tramvay hattının, durakların ve araçların biçimi, ölçüsü ve rengi için Wikimedia Commons'taki 256 açık lisanslı
+   Gaziantep tramvayı fotoğrafına bakıldı (246'sı CC BY 4.0, 10'u CC BY-SA 4.0); hiçbiri oyunun içinde yoktur, bütün
+   modeller ve kaplamalar baştan çizildi. Tam liste (çeken, izin, adres): veri/foto_tramvay.txt.
+   Çekenler: YG01, YG1, M Mithy, Vav, Tramhendi.
+
+   Üniversitelerin, hastanelerin, alışveriş merkezlerinin, kulelerin, müzelerin, camilerin, parkların, devlet binalarının ve
+   mahallelerin biçimi, ölçüsü ve rengi için Wikimedia Commons'taki 416 açık lisanslı Gaziantep fotoğrafına daha bakıldı;
+   hiçbiri oyunun içinde yoktur, bütün modeller baştan çizildi. Tam liste (çeken, izin, adres): veri/foto_kent_liste.json.
+   Çekenler: Adam Jones from Kelowna, BC, Canada, Amir Sabbagh, annette von spiegel (Miss-mirror), AntepCastleView.jpg: Vav / derivative work: chansey, AntepCastleView.jpg: Vav / derivative work: Inkey, Arastirmagorevlisi, aziz doğan, Ben Bender, Boubacar Amadou Cisse, Buda2000, Cegal52, Celal345, Cengiz Gurkay, Ceylan Hasan, Dosseman, Edwin Gortemulder, Efe2707, Emin Başar ÖZDEMİR, Emz12, Foreign, Commonwealth & Development Office, Furkan2821144, Gaziantep_Zoo_1260109_cr.jpg: Nevit Dilmen (talk) / derivative work: Gökmen Göksel, HALUK COMERTEL, hasan dağ, Hüseyin Öcal, Jean Marcotte, Kanliercan, Karahanhuseyin, karpidis from Piraeus, Greece, Katerina Maslova, Kzie45, Lacivert71, Lubunya (derleme), M Mithy, Mahmut Bozarslan, Mehmet Ali Kıratlı, Middle East Minorities, Mka1 at Dutch Wikipedia, Murat Kaçiran, Mxcil, nami yildirim, Nevit Dilmen (talk), Orhan Erkılıç, Ouzhan9, Phil Richards, Quad-Ring, Ramazancirakoglu, saitkaançetin, Stephen Van Renssalaer Trowbridge, Tarsusagasi01, Uğur Bozan, Vincent Vega, YG01, YG1, Ygmr01, ®ha5, Çelik Ticaret.
+
+8) GERİ KALAN HER ŞEY
+   Öteki bütün modeller, dokular, insanlar, arabalar, gökyüzü ve hava bu oyun için baştan yapıldı; dışarıdan hazır parça alınmadı.
+   Bütün sesler bilgisayarla üretildi (araclar/15_ses.py); ses kaydı kullanılmadı.
+   Google Haritalar ve Street View görüntüsü kullanılmadı.
+
+9) BU PROJENİN KENDİ İZNİ
+   Kod (oyun/*.gd, oyun/golge, araclar): MIT, ayrıntısı LICENSE dosyasında.
+   Fotoğraftan üretilen dokular 4, 5 ve 6. maddelerdeki gibi CC BY-SA 4.0; harita verisi (oyun/veri) 1. maddedeki gibi ODbL 1.0.
