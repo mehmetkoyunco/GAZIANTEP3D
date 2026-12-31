@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## Ekran bilgileri: hiz, sokak adi, harita, saat, menu ve yukleme ekrani.
 
-const KAYNAK := "Harita: © OpenStreetMap katkıcıları (ODbL)\nYükseklik: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 ve\n© Airbus Defence and Space GmbH 2014-2018, AB ve ESA sağladı\nTrafik ışıkları, duraklar, kasisler, GaziBis: Gaziantep Büyükşehir Belediyesi Açık Veri\nKale ve cami taşları: Dosseman'ın fotoğrafları (Wikimedia Commons, CC BY-SA 4.0)\nÇarşı vitrinleri: KaramürverÖzü ve Dosseman (CC BY-SA 4.0), HALUK COMERTEL (CC BY 3.0)\nHan ve çarşı taşları: Dosseman ve KaramürverÖzü (CC BY-SA 4.0), Esin Üstün (CC BY 2.0)\nDükkânların yeri ve türü: Overture Maps Foundation, OpenStreetMap\nTam liste: LISANSLAR.txt  ·  Sürüm 1.0"
+const KAYNAK := "Harita: © OpenStreetMap katkıcıları (ODbL)\nYükseklik: Copernicus DEM GLO-30 © DLR e.V. 2010-2014 ve\n© Airbus Defence and Space GmbH 2014-2018, AB ve ESA sağladı\nTrafik ışıkları, duraklar, kasisler, GaziBis: Gaziantep Büyükşehir Belediyesi Açık Veri\nKale ve cami taşları: Dosseman'ın fotoğrafları (Wikimedia Commons, CC BY-SA 4.0)\nÇarşı vitrinleri: KaramürverÖzü ve Dosseman (CC BY-SA 4.0), HALUK COMERTEL (CC BY 3.0)\nHan ve çarşı taşları: Dosseman ve KaramürverÖzü (CC BY-SA 4.0), Esin Üstün (CC BY 2.0)\nDükkânların yeri ve türü: Overture Maps Foundation, OpenStreetMap\nTam liste: LISANSLAR.txt  ·  Sürüm 1.0.1"
 
 var kok: Control
 var kalin: SystemFont
